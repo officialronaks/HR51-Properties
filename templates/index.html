@@ -1,0 +1,181 @@
+{% extends 'basic.html' %}
+{% block title %}Hr51 Properties
+{% endblock title %}
+{% block body %}
+<!--Booking Section starts here-->
+<section>
+    
+        <!-- Header Start -->
+        <div class="container-fluid header bg-white p-0">
+            <div class="row g-0 align-items-center">
+
+                <!-- Left Content -->
+                <div class="col-md-6 p-5">
+                    <h1 class="display-5 mb-4">
+                        Find A <span class="text-primary">Perfect Home</span>
+                        To Live With Your Family
+                    </h1>
+
+                    <p class="mb-4 pb-2">
+                        Know thyself. Understand the type of home that suits your
+                        personality
+                    </p>
+
+                    <a href="/property" class="btn btn-primary py-3 px-5">
+                        Explore
+                    </a>
+                </div>
+
+                <!-- Right Image Carousel -->
+                <div class="col-md-6">
+                    <div class="owl-carousel header-carousel">
+
+                        <div class="owl-carousel-item">
+                            <img src="/static/img/carousel-1.jpg"
+                                alt="Beautiful home">
+                        </div>
+
+                        <div class="owl-carousel-item">
+                            <img src="/static/img/carousel-2.jpg"
+                                alt="Modern home">
+                        </div>
+
+                        <div class="owl-carousel-item">
+                            <img src="/static/img/carousel-2.jpg"
+                                alt="Property">
+                        </div>
+
+                        <div class="owl-carousel-item">
+                            <img src="/static/img/carousel-2.jpg"
+                                alt="Property">
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        <!-- Header End -->
+
+</section>
+
+<section>
+    <!-- Category Start -->
+    <div class="container-xxl py-5">
+        <div class="container">
+            <div class="text-center mx-auto mb-5 wow fadeInUp" data-wow-delay="0.1s" style="max-width: 600px;">
+                <h1 class="mb-3">Property Locations</h1>
+                <p></p>
+            </div>
+            <div class="row g-4">
+                {% for cat in categories %}
+                <div class="col-lg-3 col-sm-6 wow fadeInUp" data-wow-delay="0.1s">
+                    <a class="cat-item d-block bg-light text-center rounded p-3" href="http://127.0.0.1:8000/property/">
+                        <div class="rounded p-3">
+                            <div class="icon mb-3">
+                                <img class="img-fluid" src="/media/{{cat.area_image}}" alt="Icon"
+                                    style="border-radius: 20%; max-height: 100px; width: 200px;">
+                            </div>
+                            <h6 style="text-decoration: none; ">{{cat.location}}</h6>
+                            <span style="text-decoration: none;">{{cat.name}}</span>
+                        </div>
+                    </a>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    <!-- Category End -->
+</section>
+
+<section>
+    <!-- Call to Action Start -->
+    <div class="container-xxl py-5">
+        <div class="container">
+            <div class="bg-light rounded p-3">
+                <div class="bg-white rounded p-4" style="border: 1px dashed rgba(0, 185, 142, .3)">
+                    <div class="row g-5 align-items-center">
+                        <div class="col-lg-6 wow fadeIn" data-wow-delay="0.1s">
+                            <img class="img-fluid rounded w-100" src="/static/img/call-to-action.jpg" alt="">
+                        </div>
+                        <div class="col-lg-6 wow fadeIn" data-wow-delay="0.5s">
+                            <div class="mb-4">
+                                <h1 class="mb-3">Contact With Our Certified Agent</h1>
+                            </div>
+                            <a href="/contact" class="btn btn-primary py-3 px-4 me-2 mb-1"><i
+                                    class="fa fa-phone-alt me-2"></i>Contact Us</a>
+                            <a href="/user/book-room?roomid=1" class="btn btn-dark py-3 px-4 mb-1"><i
+                                    class="fa fa-calendar-alt me-2"></i>Get Appoinment</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Call to Action End -->
+</section>
+
+<!-- Team Start -->
+<div class="container-xxl py-5">
+    <div class="container">
+        <div class="text-center mx-auto mb-5 wow fadeInUp" data-wow-delay="0.1s" style="max-width: 600px;">
+            <h1 class="mb-3">Realtor Agents</h1>
+            <p>licensed real estate agent or broker (or other real estate professional) who is a member of the National
+                Association of Realtors (NAR).</p>
+        </div>
+        <div class="row g-4">
+            {% for cat in categories %}
+            <div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-delay="0.3s">
+                <div class="team-item rounded overflow-hidden">
+                    <div class="position-relative">
+                        <img class="img-fluid" src="/media/{{cat.owner_image}}" alt="Loading.." style="width: 300px;
+                        height: 200px;
+                        object-fit: fill;">
+                        <div class="position-absolute start-50 top-100 translate-middle d-flex align-items-center">
+                            <a class="btn btn-square mx-1" href=""><i class="fab fa-facebook-f"></i></a>
+                            <a class="btn btn-square mx-1" href=""><i class="fab fa-twitter"></i></a>
+                            <a class="btn btn-square mx-1" href=""><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </div>
+                    <div class="text-center p-4 mt-3">
+                        <h5 class="fw-bold mb-0">{{cat.owner}}</h5>
+                        <small>Realtor Agent</small>
+                    </div>
+                </div>
+            </div>
+            {% endfor%}
+        </div>
+    </div>
+</div>
+<!-- Team End -->
+
+
+<!-- Testimonial Start -->
+<div class="container-xxl py-5">
+    <div class="container">
+        <div class="text-center mx-auto mb-5 wow fadeInUp" data-wow-delay="0.1s" style="max-width: 600px;">
+            <h1 class="mb-3">Our Clients Say!</h1>
+            <p></p>
+        </div>
+        <div class="owl-carousel testimonial-carousel wow fadeInUp" data-wow-delay="0.1s">
+            {% for rev in own %}
+            <div class="testimonial-item bg-light rounded p-3">
+                <div class="bg-white border rounded p-4">
+                    <p>{{rev.message}}</p>
+                    <div class="d-flex align-items-center">
+                        <img class="img-fluid flex-shrink-0 rounded" src="/media/user/1684646450857.jpg"
+                            style="width: 45px; height: 45px;">
+                        <div class="ps-3">
+                            <h6 class="fw-bold mb-1">{{rev.name}}</h6>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+
+        </div>
+    </div>
+</div>
+<!-- Testimonial End -->
+
+{% endblock body %}
